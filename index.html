@@ -21,7 +21,7 @@
 </nav>
 </header>
 <div class="page" data-page="home">
-<div class="shell">
+<div class="shell home-shell">
 <section style="position: relative; overflow: hidden; min-height: 640px; display: flex; align-items: center; justify-content: center; padding: 64px 24px; box-sizing: border-box; background: #FFFFFF">
 <div class="layer layer-a"><img src="halftone-clouds.png" alt=""></div>
 <div style="position: relative; max-width: 780px; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
@@ -32,12 +32,23 @@
 </div>
 </div>
 </section>
-<main style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px; flex: 1">
+<div class="home-ornaments" aria-hidden="true">
+<img src="floral-corner.png" alt="" class="ornament ornament-corner">
+<img src="floral-lily.png" alt="" class="ornament ornament-lily-top">
+<img src="floral-corner.png" alt="" class="ornament ornament-side">
+<img src="floral-lily.png" alt="" class="ornament ornament-lily-right">
+<img src="floral-stem.png" alt="" class="ornament ornament-stem">
+<img src="floral-lily.png" alt="" class="ornament ornament-lily-low">
+<img src="floral-corner.png" alt="" class="ornament ornament-bottom">
+<img src="floral-corner.png" alt="" class="ornament ornament-bottom-left">
+</div>
+<main style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 72px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px; flex: 1; position: relative; z-index: 1">
 <section style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: start">
 <img src="headshot.jpg" alt="Professional headshot of Jiayi Zhao" style="display: block; aspect-ratio: 4 / 5; width: 304px; max-width: 100%; flex: 0 0 auto; object-fit: cover; object-position: center top; border: 1px solid #D3DEF0">
 <div style="display: flex; flex-direction: column; gap: 18px; flex: 1 1 420px; min-width: 0">
 <h2 class="h2">About me</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #14264A; max-width: 680px">Hi! My name is Jiayi Zhao and I'm a second year at Washington University in St. Louis studying Finance with minors in Business Analytics and Computer Science.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #14264A; max-width: 680px">Hi! I’m Jiayi, and I'm a second year student at Washington University in St. Louis. I’m majoring in Finance with minors in Business Analytics and Computer Science. On campus, I’m involved with PL4Y Dance Group, Olin Business Council, and WashUX, a product design club. I’m particularly passionate about the intersection of business, storytelling, and creative problem solving. I enjoy combining analytical thinking with creative ideas to solve problems.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #14264A; max-width: 680px">I’m a dependable, diligent, and collaborative student who is continuously seeking environments where I can work with others and learn and grow. Outside the classroom, you can usually find me reading, trying new cafes, dancing, and exploring new interests!</p>
 </div>
 </section>
 <section id="resume" class="home-section">
@@ -295,52 +306,14 @@
 </div>
 </section>
 <main class="content">
-<section style="max-width: 820px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
-<h2 class="h2">Statement of Interest: [Career field]</h2>
-<div class="stack-12">
-<h3 class="h3-small">A day in the life</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
-<div class="stack-12">
-<h3 class="h3-small">What interests me</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
-<div class="stack-12">
-<h3 class="h3-small">What keeps me motivated</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
-<div class="stack-12">
-<h3 class="h3-small">My fit</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
-<div class="stack-12">
-<h3 class="h3-small">My gaps and how I will close them</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
-<div class="stack-12">
-<h3 class="h3-small">The field's contribution to society</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
-<div class="references">
-<h3 class="h3-small">References</h3>
-<div class="placeholder">
-<div class="placeholder-text">Content coming soon.</div>
-</div>
-</div>
+<section style="width: 100%; display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2">Statement of Interest</h2>
+<p class="text">There is a saying going around on the internet: all roads lead back to what you loved as a child. Growing up, I loved to write countless stories by hand, starring in my own YouTube channel, and playing around with different editing software. Although these interests began to feel trivial with time, I now realize they shaped my career interests.</p>
+<p class="text">I am drawn to a career in marketing strategy and consumer insights, especially developing creative ways to communicate with audiences, understanding consumer behavior, and using data to make informed business decisions. On a typical day, I might analyze marketing campaign performance, or work with a team to identify strategies for brand or product positioning. Beyond driving business growth, marketing has a responsibility of helping consumers make informed decisions. The American Marketing Association emphasizes that ethical marketing should be guided by honesty, responsibility, equity, transparency, and citizenship. This represents another facet of marketing that interests me, which is the fact that storytelling has the ability to shape how people perceive a product, a brand, and even change how they act in their day-to-day life.</p>
+<p class="text">My interest in this field comes from my previous internship experience in digital marketing and club experience in product design and videography. In my internship, I helped a startup build brand visibility by developing their social media accounts from the ground up, amassing 30k views in 2 months. In WashU’s product design club, I led a team on a consulting project where we redesigned an app interface for stakeholders. As a videographer in WashU’s PL4Y dance group, I filmed and edited both long-form dance performance videos and short-form promotional videos for Instagram and YouTube. Across these experiences, I enjoy the challenge of turning what a brand offers into a story that resonates with people.</p>
+<p class="text">While I do have these relevant experiences, I recognize that I need to strengthen my technical and analytical toolkits. I am currently addressing these gaps by declaring a major in finance and minors in computer science and business analytics. Through finance, I will better understand how to evaluate business performance and the financial considerations behind marketing decisions. Through my two minors, I will build the technical skills to interpret consumer data and evaluate the effectiveness of marketing strategies. Ultimately, I want to use my creative background and education to help businesses connect with consumers in a meaningful way.</p>
 </section>
-<section id="purpose" style="max-width: 820px; width: 100%; margin: 0 auto; border-top: 1px solid #D3DEF0; padding-top: 48px; display: flex; flex-direction: column; gap: 24px">
+<section id="purpose" style="width: 100%; border-top: 1px solid #D3DEF0; padding-top: 48px; display: flex; flex-direction: column; gap: 24px">
 <h2 class="h2">Purpose Essay: [The problem I want to help solve]</h2>
 <div style="border: 1.5px dashed #8FA8D4; background: #E8EFFA; padding: 24px; display: flex; flex-direction: column; gap: 6px; min-height: 240px; box-sizing: border-box">
 <div class="placeholder-text">Content coming soon.</div>
