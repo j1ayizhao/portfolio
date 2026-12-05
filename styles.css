@@ -87,3 +87,13 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
   .ornament-lily-top, .ornament-lily-low { width: 150px; } .ornament-lily-right { width: 160px; }
   .ornament-stem { width: 120px; } .ornament-bottom, .ornament-bottom-left { width: 220px; }
 }
+
+
+/* ===== AI project documents (task canvas + deliverable previews) ===== */
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px; align-items: start; }
+.doc { margin: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.doc-link { display: block; }
+.doc-img { display: block; width: 100%; height: auto; border: 1px solid #D3DEF0; box-shadow: 0 12px 32px rgba(20, 38, 74, 0.10); background: #FFFFFF; }
+.doc-caption { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 22px; color: #14264A; }
+.btn-outline { background: #FFFFFF; border: 1.5px solid #14264A; color: #14264A; padding: 12.5px 24px; }
+.btn-outline:hover { color: #14264A; background: #E8EFFA; }
