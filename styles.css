@@ -22,7 +22,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 
 /* ===== Header & navigation ===== */
 .site-header { position: sticky; top: 0; z-index: 50; background: #F6F9FE; border-bottom: 1px solid #D3DEF0; padding: 14px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; font-family: Inter, system-ui, sans-serif; }
-.logo { font-family: 'Pinyon Script', 'Snell Roundhand', cursive; font-size: 34px; font-weight: 400; color: #14264A; padding: 4px 0; text-decoration: none; }
+.logo { font-family: 'Beau Rivage', 'Snell Roundhand', cursive; font-size: 34px; font-weight: 400; color: #14264A; padding: 4px 0; text-decoration: none; }
 .site-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; flex: 1 1 640px; }
 
 /* ===== Reusable pieces ===== */
@@ -97,3 +97,21 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .doc-caption { font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 22px; color: #14264A; }
 .btn-outline { background: #FFFFFF; border: 1.5px solid #14264A; color: #14264A; padding: 12.5px 24px; }
 .btn-outline:hover { color: #14264A; background: #E8EFFA; }
+
+/* ===== Brand guide imagery ===== */
+.imagery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px; }
+.imagery-item { margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.imagery-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.imagery-flowers { display: flex; align-items: center; justify-content: center; gap: 6%; background: #F6F9FE; border: 1px solid #D3DEF0; box-sizing: border-box; padding: 4%; overflow: hidden; }
+.imagery-flowers img { height: 100%; width: auto; max-width: 48%; object-fit: contain; }
+
+/* ===== Butter yellow accents ===== */
+.nav-link[aria-current="page"] { border-bottom: 3px solid #F2CF4A; }
+.h2 { border-left: 5px solid #F7E08A; padding-left: 16px; }
+.banner-title { border-left: 6px solid #F7E08A; padding-left: 20px; }
+.swot-card { border-top: 4px solid #F7E08A; }
+.adjective { color: #F7E08A; }
+.btn:hover { background: #F7E08A; color: #14264A; }
+.swatch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+@media (max-width: 600px) { .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+

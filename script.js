@@ -14,7 +14,8 @@ function show(hash, keepScroll) {
   });
   const target = inPage[h] ? document.getElementById(h) : null;
   if (target) target.scrollIntoView({ behavior: 'smooth' });
-  else if (!keepScroll) window.scrollTo(0, 0);
+  // Jump straight to the top of the new tab (no smooth-scroll animation)
+  else if (!keepScroll) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
 window.addEventListener('hashchange', () => show(location.hash));
 show(location.hash, true);
