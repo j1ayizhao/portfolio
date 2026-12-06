@@ -76,7 +76,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 .ornament { position: absolute; display: block; opacity: 0.62; }
 .ornament-corner { right: -40px; top: 10px; width: 380px; transform: scaleX(-1); }
 .ornament-lily-top { left: -70px; top: 10px; width: 330px; transform: scaleX(-1); }
-.ornament-side { left: -40px; top: 880px; width: 340px; }
+.ornament-side { left: -40px; top: 690px; width: 340px; }
 .ornament-lily-right { right: -50px; top: 1160px; width: 260px; transform: scaleX(-1); }
 .ornament-stem { right: 10px; top: 1560px; width: 190px; transform: scaleX(-1); }
 .ornament-lily-low { left: -60px; top: 1500px; width: 250px; }
@@ -167,3 +167,46 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 /* Page titles over the clouds use the signature font */
 .banner-title { font-family: 'Beau Rivage', 'Snell Roundhand', cursive; font-weight: 400; font-size: 76px; line-height: 1.15; letter-spacing: 0; }
 @media (max-width: 700px) { .banner-title { font-size: 54px; } }
+
+/* ===== Flowers on inner pages ===== */
+.shell { position: relative; z-index: 0; overflow: hidden; }
+.explore-band { position: relative; background: none; }
+.explore-band::before { content: ""; position: absolute; inset: 0; background: #5A3A2C; z-index: -1; }
+.page-ornaments { position: absolute; top: 210px; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: -1; }
+.ornaments-cream { clip-path: inset(100% 0 0 0); }
+.ornaments-cream .ornament { filter: brightness(0) invert(1) sepia(0.15); opacity: 0.55; }
+.po-corner { right: -40px; top: 0; width: 360px; transform: scaleX(-1); }
+.po-lily-left { left: -70px; top: 14%; width: 300px; transform: scaleX(-1); }
+.po-side { left: -40px; top: 36%; width: 320px; }
+.po-lily-right { right: -50px; top: 30%; width: 260px; transform: scaleX(-1); }
+.po-stem { right: 10px; top: 56%; width: 190px; transform: scaleX(-1); }
+.po-lily-low { left: -60px; top: 62%; width: 250px; }
+.po-bottom { right: -70px; bottom: 330px; width: 320px; transform: rotate(180deg); }
+.po-bottom-left { left: -70px; bottom: 330px; width: 320px; transform: scaleY(-1); }
+@media (max-width: 700px) {
+  .page-ornaments { top: 185px; }
+  .po-corner { width: 220px; right: -60px; } .po-side { width: 200px; left: -60px; }
+  .po-lily-left, .po-lily-low { width: 150px; } .po-lily-right { width: 160px; }
+  .po-stem { width: 120px; } .po-bottom, .po-bottom-left { width: 220px; }
+}
+.page[data-page="interest-and-purpose"] .po-lily-left { top: 22%; }
+
+/* ===== Halftone sticker buttons in "See my..." ===== */
+#explore .dir-btn.sticker, .explore-band .dir-btn.sticker { position: relative; background: none; min-height: 0; aspect-ratio: 1 / 1; padding: 0; transition: transform 0.2s ease; }
+.sticker-img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
+.sticker-label { position: relative; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 28px; line-height: 1.2; color: #3E281E; background: #FEFAF8; padding: 4px 16px 6px; box-shadow: 0 3px 8px rgba(30, 15, 8, 0.35); transform: rotate(-2deg); }
+.dir-btn.sticker:nth-child(even) .sticker-label { transform: rotate(2deg); }
+#explore .dir-btn.sticker:hover, .explore-band .dir-btn.sticker:hover { background: none; transform: rotate(-3deg) scale(1.06); }
+.dir-btn.sticker:nth-child(even):hover { transform: rotate(3deg) scale(1.06); }
+@media (max-width: 700px) { .sticker-label { font-size: 20px; padding: 3px 10px 4px; } }
+
+/* ===== Pushpin on the resume ===== */
+.resume-wrap { position: relative; width: 100%; max-width: 820px; margin: 0 auto; }
+.resume-pin { position: absolute; top: -62px; left: -18px; width: 100px; height: auto; z-index: 2; transform: scaleX(-1) rotate(-6deg); filter: drop-shadow(0 6px 8px rgba(30, 15, 8, 0.28)); transition: transform 0.2s ease; }
+.resume-pin:hover { transform: scaleX(-1) rotate(-12deg) scale(1.08); }
+@media (max-width: 700px) { .resume-pin { width: 64px; top: -40px; left: -8px; } }
+/* Resume and Self-SWOT headings in the signature font */
+#resume > .h2, #swot > .h2 { font-family: 'Beau Rivage', 'Snell Roundhand', cursive; font-weight: 400; font-size: 64px; line-height: 1.1; letter-spacing: 0; }
+@media (max-width: 700px) { #resume > .h2, #swot > .h2 { font-size: 52px; } }
+/* Key word in each Core Story heading, in the signature font */
+.sig-word { font-family: 'Beau Rivage', 'Snell Roundhand', cursive; font-weight: 400; font-size: 1.7em; line-height: 0.8; letter-spacing: 0; padding: 0 0.06em; }

@@ -22,19 +22,20 @@ show(location.hash, true);
 })();
 // Clip the cream flower copies so they only show inside the brown bands
 (() => {
-const cream = document.querySelector('.home-ornaments-cream');
-const bands = Array.from(document.querySelectorAll('.brown-band'));
-if (!cream || !bands.length) return;
+const creams = Array.from(document.querySelectorAll('.ornaments-cream'));
 function update() {
-  const w = cream.getBoundingClientRect();
-  if (!w.height) return;
-  let d = '';
-  bands.forEach(b => {
-    const r = b.getBoundingClientRect();
-    const top = Math.round(r.top - w.top), bot = Math.round(r.bottom - w.top);
-    d += 'M-400,' + top + ' H' + Math.round(w.width + 400) + ' V' + bot + ' H-400 Z ';
+  creams.forEach(cream => {
+    const w = cream.getBoundingClientRect();
+    if (!w.height) return;
+    const shell = cream.closest('.shell');
+    let d = '';
+    shell.querySelectorAll('.brown-band, .explore-band').forEach(b => {
+      const r = b.getBoundingClientRect();
+      const top = Math.round(r.top - w.top), bot = Math.round(r.bottom - w.top);
+      d += 'M-400,' + top + ' H' + Math.round(w.width + 400) + ' V' + bot + ' H-400 Z ';
+    });
+    cream.style.clipPath = d ? "path('" + d.trim() + "')" : 'inset(100% 0 0 0)';
   });
-  cream.style.clipPath = "path('" + d.trim() + "')";
 }
 window.addEventListener('load', update);
 window.addEventListener('resize', update);
