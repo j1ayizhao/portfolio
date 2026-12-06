@@ -20,3 +20,25 @@ function show(hash, keepScroll) {
 window.addEventListener('hashchange', () => show(location.hash));
 show(location.hash, true);
 })();
+// Clip the cream flower copies so they only show inside the brown bands
+(() => {
+const cream = document.querySelector('.home-ornaments-cream');
+const bands = Array.from(document.querySelectorAll('.brown-band'));
+if (!cream || !bands.length) return;
+function update() {
+  const w = cream.getBoundingClientRect();
+  if (!w.height) return;
+  let d = '';
+  bands.forEach(b => {
+    const r = b.getBoundingClientRect();
+    const top = Math.round(r.top - w.top), bot = Math.round(r.bottom - w.top);
+    d += 'M-400,' + top + ' H' + Math.round(w.width + 400) + ' V' + bot + ' H-400 Z ';
+  });
+  cream.style.clipPath = "path('" + d.trim() + "')";
+}
+window.addEventListener('load', update);
+window.addEventListener('resize', update);
+window.addEventListener('hashchange', () => requestAnimationFrame(update));
+if ('ResizeObserver' in window) new ResizeObserver(update).observe(document.body);
+update();
+})();
