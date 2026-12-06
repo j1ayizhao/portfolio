@@ -236,3 +236,34 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 /* ===== Dashed section dividers ===== */
 .home-section, .project, .divided, .references { border-top: none; background: repeating-linear-gradient(90deg, #E5DCC9 0 10px, transparent 10px 18px) top left / 100% 1.5px no-repeat; }
 #explore { background: none; }
+
+/* ===== Collapsible menu on phones ===== */
+.nav-toggle { display: none; }
+@media (max-width: 860px) {
+  .site-header { flex-wrap: nowrap; padding: 10px 20px; }
+  .logo { font-size: 30px; }
+  .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 10px; background: none; border: 0; cursor: pointer; color: #5A3A2C; }
+  .nav-toggle-bar { display: block; height: 2px; width: 100%; background: currentColor; border-radius: 2px; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-toggle:focus-visible { outline: 2px solid #5A3A2C; outline-offset: 2px; }
+  .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 4px 20px 12px; background: #FEFAF8; border-bottom: 1px solid #E5DCC9; box-shadow: 0 12px 24px rgba(90, 58, 44, 0.12); }
+  .site-header.menu-open .site-nav { display: flex; }
+  .site-nav .nav-link { padding: 14px 0; font-size: 16px; border-bottom: none; background: repeating-linear-gradient(90deg, #E5DCC9 0 10px, transparent 10px 18px) bottom left / 100% 1.5px no-repeat; }
+  .site-nav .nav-link:last-child { background: none; }
+  .site-nav .nav-link[aria-current="page"] { border-bottom: none; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+}
+
+/* ===== Nav hover animation ===== */
+.nav-link { position: relative; transition: color 0.2s ease; }
+@media (min-width: 861px) {
+  .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #86695B; transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease; }
+  .nav-link:hover::after { transform: scaleX(1); }
+  .nav-link:hover { color: #40281E; }
+  .nav-link[aria-current="page"]::after { display: none; }
+}
+@media (max-width: 860px) {
+  .site-nav .nav-link { transition: padding-left 0.2s ease, color 0.2s ease; }
+  .site-nav .nav-link:hover { padding-left: 8px; color: #40281E; }
+}

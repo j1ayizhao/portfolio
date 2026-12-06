@@ -43,3 +43,20 @@ window.addEventListener('hashchange', () => requestAnimationFrame(update));
 if ('ResizeObserver' in window) new ResizeObserver(update).observe(document.body);
 update();
 })();
+
+// Collapsible menu on phones
+(() => {
+const header = document.querySelector('.site-header');
+const toggle = document.querySelector('.nav-toggle');
+if (!header || !toggle) return;
+function setOpen(open) {
+  header.classList.toggle('menu-open', open);
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+toggle.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+header.querySelectorAll('.nav-link, .logo').forEach(a => a.addEventListener('click', () => setOpen(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+document.addEventListener('click', e => { if (!header.contains(e.target)) setOpen(false); });
+window.addEventListener('hashchange', () => setOpen(false));
+})();
